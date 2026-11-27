@@ -4,6 +4,9 @@ import java.math.BigDecimal;
 import java.time.LocalDate;
 
 public class SeguradoPessoa extends Segurado{
+    @Override public boolean isEmpresa() { return false; }
+    @Override public String getIdUnico() { return cpf; }
+
     private String cpf;
     private double renda;
     

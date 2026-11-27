@@ -60,7 +60,7 @@ public class TelaVeiculo extends TelaCrudBase {
                 throw new IllegalArgumentException("CNPJ do proprietário não encontrado.");
             }
         }
-        return new Veiculo(placa.getText(), (Integer) ano.getValue(), empresa, pessoa,
+        return new Veiculo(placa.getText(), (Integer) ano.getValue(), pessoa != null ? pessoa : empresa,
                 (CategoriaVeiculo) categoria.getSelectedItem());
     }
 
@@ -72,12 +72,10 @@ public class TelaVeiculo extends TelaCrudBase {
         }
         ano.setValue(veiculo.getAno());
         categoria.setSelectedItem(veiculo.getCategoria());
-        if (veiculo.getProprietarioPessoa() != null) {
-            proprietarioPessoa.setSelected(true);
-            documentoProprietario.setText(veiculo.getProprietarioPessoa().getCpf());
-        } else if (veiculo.getProprietarioEmpresa() != null) {
-            proprietarioEmpresa.setSelected(true);
-            documentoProprietario.setText(veiculo.getProprietarioEmpresa().getCnpj());
+        if (veiculo.getProprietario() != null) {
+            proprietarioEmpresa.setSelected(veiculo.getProprietario().isEmpresa());
+            proprietarioPessoa.setSelected(!veiculo.getProprietario().isEmpresa());
+            documentoProprietario.setText(veiculo.getProprietario().getIdUnico());
         }
     }
 

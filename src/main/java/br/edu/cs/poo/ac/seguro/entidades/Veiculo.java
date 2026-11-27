@@ -9,14 +9,14 @@ import lombok.Setter;
 @Getter
 @Setter
 @AllArgsConstructor
-public class Veiculo implements Serializable {
+public class Veiculo implements Registro {
 
     private static final long serialVersionUID = 1L;
 
     private String placa;
     private int ano;
-    private SeguradoEmpresa proprietarioEmpresa;
-    private SeguradoPessoa proprietarioPessoa;
+    private Segurado proprietario;
     private CategoriaVeiculo categoria;
 
+    @Override public String getIdUnico() { return placa; }
 }

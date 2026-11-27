@@ -4,7 +4,9 @@ import java.time.Period;
 import java.math.BigDecimal;
 import java.io.Serializable;
 
-public class Segurado implements Serializable{
+public abstract class Segurado implements Registro{
+    public abstract boolean isEmpresa();
+
     private String nome;
     private Endereco endereco;
     private LocalDate dataCriacao;

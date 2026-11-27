@@ -9,11 +9,13 @@ import lombok.Setter;
 
 @Getter
 @Setter
-public class Sinistro implements Serializable {
+public class Sinistro implements Registro {
 
     private static final long serialVersionUID = 1L;
 
     private String numero;
+    private int sequencial;
+    private String numeroApolice;
     private Veiculo veiculo;
     private LocalDateTime dataHoraSinistro;
     private LocalDateTime dataHoraRegistro;
@@ -32,4 +34,9 @@ public class Sinistro implements Serializable {
         this.valorSinistro = valorSinistro;
         this.tipo = tipo;
     }
+    public Sinistro(String numero, Veiculo veiculo, LocalDateTime dataHoraSinistro, LocalDateTime dataHoraRegistro, String usuarioRegistro, BigDecimal valorSinistro, TipoSinistro tipo) {
+        this(veiculo, dataHoraSinistro, dataHoraRegistro, usuarioRegistro, valorSinistro, tipo);
+        this.numero = numero;
+    }
+    @Override public String getIdUnico() { return numero; }
 }
